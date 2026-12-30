@@ -1,0 +1,221 @@
+{
+  "center_flux_classification": [
+    {
+      "N_c": 2,
+      "center": "Z_2",
+      "fractional_Q_mod_1_pure_YM": [
+        "0/2",
+        "1/2"
+      ],
+      "periodicity_in_theta_pure_YM": "4*pi (with twisted sectors)",
+      "with_fundamental_quarks": "m_{mu,nu} = 0 forced by single-valuedness of psi => Q in Z, period 2*pi"
+    },
+    {
+      "N_c": 3,
+      "center": "Z_3",
+      "fractional_Q_mod_1_pure_YM": [
+        "0/3",
+        "1/3",
+        "2/3"
+      ],
+      "periodicity_in_theta_pure_YM": "6*pi (with twisted sectors)",
+      "with_fundamental_quarks": "m_{mu,nu} = 0 forced by single-valuedness of psi => Q in Z, period 2*pi"
+    }
+  ],
+  "open_lattice_link_counts": [
+    {
+      "E_open": 12,
+      "L": 2,
+      "N_ind_T3": 17,
+      "N_ind_open": 5,
+      "SU3_dofs_open": 40,
+      "SU3_dofs_yao2608_16V": 128,
+      "T_axial_tree": 7,
+      "V": 8,
+      "diff_yao_minus_exact_tree": 88
+    },
+    {
+      "E_open": 54,
+      "L": 3,
+      "N_ind_T3": 55,
+      "N_ind_open": 28,
+      "SU3_dofs_open": 224,
+      "SU3_dofs_yao2608_16V": 432,
+      "T_axial_tree": 26,
+      "V": 27,
+      "diff_yao_minus_exact_tree": 208
+    },
+    {
+      "E_open": 144,
+      "L": 4,
+      "N_ind_T3": 129,
+      "N_ind_open": 81,
+      "SU3_dofs_open": 648,
+      "SU3_dofs_yao2608_16V": 1024,
+      "T_axial_tree": 63,
+      "V": 64,
+      "diff_yao_minus_exact_tree": 376
+    },
+    {
+      "E_open": 1344,
+      "L": 8,
+      "N_ind_T3": 1025,
+      "N_ind_open": 833,
+      "SU3_dofs_open": 6664,
+      "SU3_dofs_yao2608_16V": 8192,
+      "T_axial_tree": 511,
+      "V": 512,
+      "diff_yao_minus_exact_tree": 1528
+    },
+    {
+      "E_open": 11520,
+      "L": 16,
+      "N_ind_T3": 8193,
+      "N_ind_open": 7425,
+      "SU3_dofs_open": 59400,
+      "SU3_dofs_yao2608_16V": 65536,
+      "T_axial_tree": 4095,
+      "V": 4096,
+      "diff_yao_minus_exact_tree": 6136
+    }
+  ],
+  "su2_lattice_bianchi_oa2": {
+    "g": 1.3,
+    "rho": 1.0,
+    "scaling_ratio_last_halving": "3.97067490911486",
+    "scan": [
+      {
+        "a": 0.5,
+        "cent_div_B_norm": "1.65041590513375e-01",
+        "cent_div_B_over_a2": "0.6601663621",
+        "fwd_div_B_norm": "3.51338008164364e-01"
+      },
+      {
+        "a": 0.25,
+        "cent_div_B_norm": "5.23353883835399e-02",
+        "cent_div_B_over_a2": "0.8373662141",
+        "fwd_div_B_norm": "2.16997631717663e-01"
+      },
+      {
+        "a": 0.125,
+        "cent_div_B_norm": "1.35542351698503e-02",
+        "cent_div_B_over_a2": "0.8674710509",
+        "fwd_div_B_norm": "1.17642481902238e-01"
+      },
+      {
+        "a": 0.0625,
+        "cent_div_B_norm": "3.41358471295042e-03",
+        "cent_div_B_over_a2": "0.8738776865",
+        "fwd_div_B_norm": "6.08681619275001e-02"
+      }
+    ],
+    "x0": [
+      0.3,
+      -0.2,
+      0.5,
+      0.4
+    ]
+  },
+  "su2_single_plaquette_ed": [
+    {
+      "E0_char_basis": "1.31494157392947",
+      "E0_diff_char_vs_fd": "3.116e-04",
+      "E0_haar_fd": "1.31462998620986",
+      "E1_char_basis": "3.58620040817629",
+      "E2_char_basis": "6.71253570384466",
+      "j_max": 1.0,
+      "tr_Up_ground": "0.74369405641541"
+    },
+    {
+      "E0_char_basis": "1.31467249228632",
+      "E0_diff_char_vs_fd": "4.251e-05",
+      "E0_haar_fd": "1.31462998620986",
+      "E1_char_basis": "3.57985969762271",
+      "E2_char_basis": "6.55775013440230",
+      "j_max": 2.0,
+      "tr_Up_ground": "0.74536281146122"
+    },
+    {
+      "E0_char_basis": "1.31467248941361",
+      "E0_diff_char_vs_fd": "4.250e-05",
+      "E0_haar_fd": "1.31462998620986",
+      "E1_char_basis": "3.57985955656159",
+      "E2_char_basis": "6.55773882483556",
+      "j_max": 3.0,
+      "tr_Up_ground": "0.74536284271512"
+    },
+    {
+      "E0_char_basis": "1.31467248941361",
+      "E0_diff_char_vs_fd": "4.250e-05",
+      "E0_haar_fd": "1.31462998620986",
+      "E1_char_basis": "3.57985955656146",
+      "E2_char_basis": "6.55773882481866",
+      "j_max": 4.0,
+      "tr_Up_ground": "0.74536284271515"
+    },
+    {
+      "E0_char_basis": "1.31467248941361",
+      "E0_diff_char_vs_fd": "4.250e-05",
+      "E0_haar_fd": "1.31462998620986",
+      "E1_char_basis": "3.57985955656146",
+      "E2_char_basis": "6.55773882481866",
+      "j_max": 5.0,
+      "tr_Up_ground": "0.74536284271515"
+    }
+  ],
+  "su2_two_plaquette_ladder_ed": {
+    "convergence": [
+      {
+        "E0": "2.6279705895959",
+        "E1": "4.8317455115323",
+        "E2": "4.9008432189537",
+        "dim": 14,
+        "j_max": 1.0
+      },
+      {
+        "E0": "2.6274153264053",
+        "E1": "4.8244131353905",
+        "E2": "4.8942274926624",
+        "dim": 30,
+        "j_max": 1.5
+      },
+      {
+        "E0": "2.6274125120781",
+        "E1": "4.8243542906153",
+        "E2": "4.8941757928217",
+        "dim": 55,
+        "j_max": 2.0
+      },
+      {
+        "E0": "2.6274125059164",
+        "E1": "4.8243541179919",
+        "E2": "4.8941756452096",
+        "dim": 91,
+        "j_max": 2.5
+      },
+      {
+        "E0": "2.6274125059096",
+        "E1": "4.8243541177576",
+        "E2": "4.8941756450146",
+        "dim": 140,
+        "j_max": 3.0
+      }
+    ],
+    "err_6j_vs_direct_Haar_3D_quadrature": "6.661e-16",
+    "g": 1.1
+  },
+  "theorem": "T4_finite_lattice_quantum_reconciliation",
+  "u1_cube_checks": {
+    "exact_discrete_bianchi_div_B": "-4.441e-16",
+    "max_plaq_diff_temporal_vs_axial_tree": "1.776e-15"
+  },
+  "weyl_haar_checks": {
+    "SU2_arb80_err": "0e-79",
+    "SU2_arb80_norm": "1.000000000000000000000",
+    "SU2_symbolic_norm": "1",
+    "SU3_J_integrated_p1": "4*pi*(2*cos(3*phi2) + 3)",
+    "SU3_arb80_err": "0e-78",
+    "SU3_arb80_norm": "1.000000000000000000000",
+    "SU3_symbolic_norm": "1"
+  }
+}

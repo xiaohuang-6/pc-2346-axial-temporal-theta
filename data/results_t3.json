@@ -1,0 +1,180 @@
+{
+  "bpst_B3_cap_table": [
+    {
+      "Int_B3_cap": "0.108307439037786451",
+      "L": "4",
+      "L4_over_R2_times_Int_B3": "6.931676098418333",
+      "R": "2",
+      "bound_g2_over_8pi2_alpha_B3": "0.0145658263305322129",
+      "bound_theta_term_theta_0.7": "0.0101960784313725490"
+    },
+    {
+      "Int_B3_cap": "0.00862112725451276766",
+      "L": "8",
+      "L4_over_R2_times_Int_B3": "8.828034308621074",
+      "R": "2",
+      "bound_g2_over_8pi2_alpha_B3": "0.00115942028985507246",
+      "bound_theta_term_theta_0.7": "0.000811594202898550725"
+    },
+    {
+      "Int_B3_cap": "0.000576438357954138720",
+      "L": "16",
+      "L4_over_R2_times_Int_B3": "9.444366056720609",
+      "R": "2",
+      "bound_g2_over_8pi2_alpha_B3": "7.75228468774691772e-5",
+      "bound_theta_term_theta_0.7": "5.42659928142284240e-5"
+    },
+    {
+      "Int_B3_cap": "3.66595612472348365e-5",
+      "L": "32",
+      "L4_over_R2_times_Int_B3": "9.610084023595129",
+      "R": "2",
+      "bound_g2_over_8pi2_alpha_B3": "4.93019507454549764e-6",
+      "bound_theta_term_theta_0.7": "3.45113655218184835e-6"
+    },
+    {
+      "Int_B3_cap": "0.128838134627326126",
+      "L": "6",
+      "L4_over_R2_times_Int_B3": "4.638172846583741",
+      "R": "6",
+      "bound_g2_over_8pi2_alpha_B3": "0.0173269159570529434",
+      "bound_theta_term_theta_0.7": "0.0121288411699370603"
+    },
+    {
+      "Int_B3_cap": "2.65706751659509748e-5",
+      "L": "60",
+      "L4_over_R2_times_Int_B3": "9.565443059742351",
+      "R": "6",
+      "bound_g2_over_8pi2_alpha_B3": "3.57338187838788862e-6",
+      "bound_theta_term_theta_0.7": "2.50136731487152203e-6"
+    },
+    {
+      "Int_B3_cap": "0.258597300736728271",
+      "L": "6",
+      "L4_over_R2_times_Int_B3": "0.09309502826522218",
+      "R": "60",
+      "bound_g2_over_8pi2_alpha_B3": "0.0347776976866886133",
+      "bound_theta_term_theta_0.7": "0.0243443883806820293"
+    }
+  ],
+  "bpst_alpha_dot_B3_x4_1_table": [
+    {
+      "L": "4",
+      "R": "2",
+      "g2_over_8pi2_int_alpha_dot_B3": "0.00497714032072250502",
+      "ratio_to_bound": "0.379028378270",
+      "uniform_upper_bound": "0.0131313131313131313"
+    },
+    {
+      "L": "8",
+      "R": "2",
+      "g2_over_8pi2_int_alpha_dot_B3": "0.000497908221207887316",
+      "ratio_to_bound": "0.442372304227",
+      "uniform_upper_bound": "0.00112554112554112554"
+    },
+    {
+      "L": "16",
+      "R": "2",
+      "g2_over_8pi2_int_alpha_dot_B3": "3.68303456675272049e-5",
+      "ratio_to_bound": "0.478766162643",
+      "uniform_upper_bound": "7.69276288537783301e-5"
+    },
+    {
+      "L": "6",
+      "R": "6",
+      "g2_over_8pi2_int_alpha_dot_B3": "0.00351028077674280251",
+      "ratio_to_bound": "0.210916870603",
+      "uniform_upper_bound": "0.0166429587482219061"
+    },
+    {
+      "L": "60",
+      "R": "6",
+      "g2_over_8pi2_int_alpha_dot_B3": "9.06632427026984567e-7",
+      "ratio_to_bound": "0.253858551877",
+      "uniform_upper_bound": "3.57140785813513292e-6"
+    },
+    {
+      "L": "6",
+      "R": "60",
+      "g2_over_8pi2_int_alpha_dot_B3": "0.00410529568667598517",
+      "ratio_to_bound": "0.121267627545",
+      "uniform_upper_bound": "0.0338531871184282862"
+    }
+  ],
+  "color_charged_breakdown": "For Q_tot^a != 0 and alpha_s^a(+L) -> alpha_inf^a (constant at |x_perp| -> inf): if R -> inf before L -> inf, int_{D_R} alpha_s^a E_3^a -> (1/2) g alpha_inf^a Q_tot^a != 0 (breaking the naive cap-vanishing assumption in the isometry unless the anchor is held fixed and Q_tot^a = 0). If L -> inf before R -> inf, the cap flux vanishes as O(R^2 / L^2) ONLY because the full Coulomb flux g Q_tot^a migrates to the lateral side wall dD_R x [-L, L].",
+  "constants_80dps": {
+    "ld_L1_2_over_3sqrt3": "0.3849001794597505096728",
+    "ld_peak_1_over_3sqrt3": "0.1924500897298752548364",
+    "td_L1_1_over_pi": "0.3183098861837906715378"
+  },
+  "monopole_table": [
+    {
+      "Gauss_sum_err": "0e-80",
+      "L": "1",
+      "Phi_side_over_gQ": "0.707106781186547524",
+      "Phi_top_over_gQ": "0.146446609406726238",
+      "R": "1"
+    },
+    {
+      "Gauss_sum_err": "0e-80",
+      "L": "4",
+      "Phi_side_over_gQ": "0.970142500145331894",
+      "Phi_top_over_gQ": "0.0149287499273340530",
+      "R": "1"
+    },
+    {
+      "Gauss_sum_err": "0e-80",
+      "L": "16",
+      "Phi_side_over_gQ": "0.998052578482888552",
+      "Phi_top_over_gQ": "0.000973710758555724051",
+      "R": "1"
+    },
+    {
+      "Gauss_sum_err": "0e-80",
+      "L": "1",
+      "Phi_side_over_gQ": "0.242535625036332974",
+      "Phi_top_over_gQ": "0.378732187481833513",
+      "R": "4"
+    },
+    {
+      "Gauss_sum_err": "0e-80",
+      "L": "1",
+      "Phi_side_over_gQ": "0.0623782861551805345",
+      "Phi_top_over_gQ": "0.468810856922409733",
+      "R": "16"
+    },
+    {
+      "Gauss_sum_err": "0e-80",
+      "L": "64",
+      "Phi_side_over_gQ": "0.999877952034695288",
+      "Phi_top_over_gQ": "6.10239826523557528e-5",
+      "R": "1"
+    },
+    {
+      "Gauss_sum_err": "0e-80",
+      "L": "1",
+      "Phi_side_over_gQ": "0.0156230930005421139",
+      "Phi_top_over_gQ": "0.492188453499728943",
+      "R": "64"
+    }
+  ],
+  "symbolic_checks": {
+    "bpst_B3_cap_L1_exact": "4*pi*R**2*rho**2/(g*(L**2 + rho**2 + x4**2)*(L**2 + R**2 + rho**2 + x4**2))",
+    "bpst_B3_cap_R_inf": "4*pi*rho**2/(g*(L**2 + rho**2 + x4**2))",
+    "bpst_alpha_dot_B3_x4_0_identically_zero": true,
+    "longitudinal_dipole_L1_bound_over_gQd": "2*sqrt(3)/(9*L)",
+    "longitudinal_dipole_Phi_top_exact": "Q*R**2*d*g/(2*(L**2 + R**2)**(3/2))",
+    "longitudinal_dipole_R_star": "sqrt(2)*L",
+    "longitudinal_dipole_max_over_gQd": "sqrt(3)/(9*L)",
+    "monopole_Gauss_sum_equals_gQ": true,
+    "monopole_L_first_side": "Q*g",
+    "monopole_L_first_top": "0",
+    "monopole_L_gt_R_series": "R**2/(4*L**2) - 3*R**4/(16*L**4)",
+    "monopole_Phi_side_exact": "L*Q*g/sqrt(L**2 + R**2)",
+    "monopole_Phi_top_exact": "-L*Q*g/(2*sqrt(L**2 + R**2)) + Q*g/2",
+    "monopole_R_first_side": "0",
+    "monopole_R_first_top": "Q*g/2",
+    "transverse_dipole_L1_bound_over_gQd": "1/(pi*L)"
+  },
+  "theorem": "T3_boundary_E3_B3_and_color_charged_sectors"
+}

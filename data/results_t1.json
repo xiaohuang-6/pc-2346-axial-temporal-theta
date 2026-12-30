@@ -1,0 +1,111 @@
+{
+  "R_over_L_penalty_scan": [
+    {
+      "R_over_L": "1",
+      "S_E_over_S_BPST": "3.21203538422104499",
+      "S_E_over_S_BPST_div_R_over_L": "3.21203538422104499"
+    },
+    {
+      "R_over_L": "2",
+      "S_E_over_S_BPST": "4.29646307331818657",
+      "S_E_over_S_BPST_div_R_over_L": "2.14823153665909328"
+    },
+    {
+      "R_over_L": "5",
+      "S_E_over_S_BPST": "8.68657356825335377",
+      "S_E_over_S_BPST_div_R_over_L": "1.73731471365067075"
+    },
+    {
+      "R_over_L": "10",
+      "S_E_over_S_BPST": "16.7038064862218104",
+      "S_E_over_S_BPST_div_R_over_L": "1.67038064862218104"
+    },
+    {
+      "R_over_L": "50",
+      "S_E_over_S_BPST": "82.4193912610868688",
+      "S_E_over_S_BPST_div_R_over_L": "1.64838782522173738"
+    },
+    {
+      "R_over_L": "100",
+      "S_E_over_S_BPST": "164.769581941251901",
+      "S_E_over_S_BPST_div_R_over_L": "1.64769581941251901"
+    }
+  ],
+  "aspect_scan": [
+    {
+      "S_E_over_S_BPST": "9.57817350116791551",
+      "lam3_eq_lam4": "0.25"
+    },
+    {
+      "S_E_over_S_BPST": "5.15771447167109841",
+      "lam3_eq_lam4": "0.5"
+    },
+    {
+      "S_E_over_S_BPST": "3.21203538422104499",
+      "lam3_eq_lam4": "1.0"
+    },
+    {
+      "S_E_over_S_BPST": "2.49919176815999370",
+      "lam3_eq_lam4": "2.0"
+    },
+    {
+      "S_E_over_S_BPST": "2.28651624533400934",
+      "lam3_eq_lam4": "4.0"
+    },
+    {
+      "S_E_over_S_BPST": "2.22332447319208906",
+      "lam3_eq_lam4": "10.0"
+    }
+  ],
+  "classification": {
+    "cap_only_Dirichlet_R_to_inf_first": "In this ansatz family, S_E/S_BPST grows linearly as 1.6474651 * (R/L) as R/L -> inf (fixed L, T=R).",
+    "cap_only_Dirichlet_flat_sidewall": "F_{3,perp} = F_{34} = 0 on side wall with A_3 = 0 and A_perp(+-L) = 0 forces Phi_side = 0 and Q_tot = 0 identically.",
+    "cap_only_Dirichlet_free_sidewall": "Does NOT force Q_tot = 0; explicit C^2 finite-action Q_tot = Phi_side = +1 counterexample exists with S_E/S_BPST = 3.21204 (L >= L_0 = R) and infimum 2.21108 as L_0, T_0 -> inf.",
+    "full_boundary_Dirichlet": "A_perp|_{dC_{R,L}} = 0 (caps and side wall, as in arXiv:2608.16783) forces Phi_{+-3} = 0 and Phi_side = 0 identically, hence Q_tot = 0 unconditionally."
+  },
+  "numerical_checks": {
+    "I_s_arb": "0.7363107781851077902647",
+    "I_tau_arb": "0.6250000000000000000000",
+    "J_ah2_arb": "0.6250000000000000000000",
+    "J_dah2_arb": "2.775826237806382111547",
+    "J_dbh2_arb": "4.240845641093083781530",
+    "J_dph2_arb": "2.775826237806382111547",
+    "L0_eq_T0_eq_R": "1.700000000",
+    "Phi_minus3": "0",
+    "Phi_minus4": "0",
+    "Phi_plus3": "0",
+    "Phi_plus4": "0",
+    "Phi_side": "1.000000000000000000000",
+    "Q_bulk": "1.000000000000000000000",
+    "R": "1.700000000",
+    "S_E_over_S_BPST_lam1": "3.2120353842210449923",
+    "S_E_over_S_BPST_lam_inf": "2.2110831935702665661",
+    "a0_opt": "3.8061113319200747892",
+    "b0_opt": "4.2452228844474054881",
+    "err_Phi_side": "0e-78",
+    "err_Q_bulk": "0e-78",
+    "err_bog_ratio": "0e-78",
+    "err_stokes": "0e-78",
+    "g": "1.300000000",
+    "slope_R_over_L_asymptotic": "1.6474650862156604805"
+  },
+  "su3_embedding_note": "Since T^3 = (1/2) diag(1, -1, 0) in SU(3) satisfies tr(T^3 T^3) = 1/2, the exact same C^2 configuration embeds into SU(3) with identical Q_bulk = Phi_side = +1 and identical S_E/S_BPST.",
+  "symbolic_checks": {
+    "C2_bump_boundary_all_zero": true,
+    "I_s_exact": "15*pi/64",
+    "I_tau_exact": "5/8",
+    "J_ah2_exact": "5/8",
+    "J_dah2_exact": "9*pi**2/32",
+    "J_dbh2_exact": "55*pi**2/128",
+    "J_dph2_exact": "9*pi**2/32",
+    "K3_cap_dirichlet_vanishes_for_arbitrary_A4": true,
+    "K3_nonabelian_cubic_terms_with_all_indices_in_12": 0,
+    "Kr_flat_sidewall_plus_cap_dirichlet_vanishes": true,
+    "Kr_full_boundary_dirichlet_vanishes": true,
+    "Q_coeff_exact": "75/2048",
+    "cs_ratio_exact_inf_limit": "2*sqrt(11)/3",
+    "slope_R_over_L_exact": "sqrt(110)*pi/20",
+    "stokes_q_minus_divK": "0"
+  },
+  "theorem": "T1_sidewall_flux_and_cap_dirichlet"
+}

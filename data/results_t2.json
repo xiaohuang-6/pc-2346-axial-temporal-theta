@@ -1,0 +1,231 @@
+{
+  "cpp_reference": {
+    "chpt_z047_b4": "-0.347494099680688602",
+    "chpt_z047_b6": "-0.133709751838981278",
+    "chpt_z047_local_c1": "-0.173747049840344301",
+    "chpt_z047_local_c2": "-0.0469017563080957464",
+    "diga_L10_f01_tv": "0.025964199396127",
+    "diga_L10_f01_var_ratio": "0.853739843359361363",
+    "diga_L40_f0025_tv": "0.0059722771423356",
+    "diga_L40_f0025_var_ratio": "0.962734345302941892"
+  },
+  "diga_bessel_checks": [
+    {
+      "Lambda": "2",
+      "Lambda_times_TV_dist": "0.246404296646",
+      "TV_dist_to_theta0_Skellam": "0.12320214832299",
+      "chi_v": "0.5000000000",
+      "f": "0.25",
+      "norm_err": "0e-78",
+      "var_exact": "0.261665496736502993",
+      "var_ratio_O_invL2": "0.539062500000000000",
+      "var_ratio_asymp_diff": "0.015731507",
+      "var_ratio_exact": "0.523330993473005987"
+    },
+    {
+      "Lambda": "5",
+      "Lambda_times_TV_dist": "0.297678663038",
+      "TV_dist_to_theta0_Skellam": "0.059535732607515",
+      "chi_v": "1.000000000",
+      "f": "0.2",
+      "norm_err": "0e-78",
+      "var_exact": "0.714706509635268177",
+      "var_ratio_O_invL2": "0.716000000000000000",
+      "var_ratio_asymp_diff": "0.0012934904",
+      "var_ratio_exact": "0.714706509635268177"
+    },
+    {
+      "Lambda": "10",
+      "Lambda_times_TV_dist": "0.259641993961",
+      "TV_dist_to_theta0_Skellam": "0.025964199396127",
+      "chi_v": "1.000000000",
+      "f": "0.1",
+      "norm_err": "0e-78",
+      "var_exact": "0.853739843359361363",
+      "var_ratio_O_invL2": "0.853875000000000000",
+      "var_ratio_asymp_diff": "0.00013515664",
+      "var_ratio_exact": "0.853739843359361363"
+    },
+    {
+      "Lambda": "20",
+      "Lambda_times_TV_dist": "0.245313594607",
+      "TV_dist_to_theta0_Skellam": "0.012265679730341",
+      "chi_v": "1.000000000",
+      "f": "0.05",
+      "norm_err": "0e-78",
+      "var_exact": "0.925936982495316770",
+      "var_ratio_O_invL2": "0.925953125000000000",
+      "var_ratio_asymp_diff": "1.6142505e-5",
+      "var_ratio_exact": "0.925936982495316770"
+    },
+    {
+      "Lambda": "40",
+      "Lambda_times_TV_dist": "0.238891085693",
+      "TV_dist_to_theta0_Skellam": "0.0059722771423356",
+      "chi_v": "1.000000000",
+      "f": "0.025",
+      "norm_err": "2e-78",
+      "var_exact": "0.962734345302941892",
+      "var_ratio_O_invL2": "0.962736328125000000",
+      "var_ratio_asymp_diff": "1.9828221e-6",
+      "var_ratio_exact": "0.962734345302941892"
+    }
+  ],
+  "pendulum_ed": {
+    "T_scan": [
+      {
+        "E_Q0": "-2.116e-16",
+        "T": 10.0,
+        "Z_q0_shifted": "8.197112189367e-01",
+        "cos_Q0": "0.318172159844",
+        "cos_Q0_minus_cos0": "3.921669893984e-02",
+        "cos_pred_shift": "1.062265340208e-01",
+        "f_eff_Q0": "0.148199696003",
+        "f_eff_minus_E0_0": "1.988031727794e-02",
+        "sin_Q0": "0.000e+00"
+      },
+      {
+        "E_Q0": "-1.964e-16",
+        "T": 25.0,
+        "Z_q0_shifted": "5.653642888393e-01",
+        "cos_Q0": "0.332803896009",
+        "cos_Q0_minus_cos0": "5.384843510482e-02",
+        "cos_pred_shift": "4.249061360831e-02",
+        "f_eff_Q0": "0.151130778589",
+        "f_eff_minus_E0_0": "2.281139986383e-02",
+        "sin_Q0": "0.000e+00"
+      },
+      {
+        "E_Q0": "-1.386e-16",
+        "T": 50.0,
+        "Z_q0_shifted": "4.004272877975e-01",
+        "cos_Q0": "0.309186369378",
+        "cos_Q0_minus_cos0": "3.023090847400e-02",
+        "cos_pred_shift": "2.124530680416e-02",
+        "f_eff_Q0": "0.146623840375",
+        "f_eff_minus_E0_0": "1.830446165042e-02",
+        "sin_Q0": "0.000e+00"
+      },
+      {
+        "E_Q0": "-1.190e-16",
+        "T": 100.0,
+        "Z_q0_shifted": "2.769993016612e-01",
+        "cos_Q0": "0.291791125290",
+        "cos_Q0_minus_cos0": "1.283566438589e-02",
+        "cos_pred_shift": "1.062265340208e-02",
+        "f_eff_Q0": "0.141156781664",
+        "f_eff_minus_E0_0": "1.283740293877e-02",
+        "sin_Q0": "0.000e+00"
+      },
+      {
+        "E_Q0": "-1.028e-16",
+        "T": 200.0,
+        "Z_q0_shifted": "1.940937724640e-01",
+        "cos_Q0": "0.284695215054",
+        "cos_Q0_minus_cos0": "5.739754149920e-03",
+        "cos_pred_shift": "5.311326701039e-03",
+        "f_eff_Q0": "0.136516448092",
+        "f_eff_minus_E0_0": "8.197069367424e-03",
+        "sin_Q0": "0.000e+00"
+      },
+      {
+        "E_Q0": "-1.015e-16",
+        "T": 400.0,
+        "Z_q0_shifted": "1.367887458355e-01",
+        "cos_Q0": "0.281708769918",
+        "cos_Q0_minus_cos0": "2.753309013396e-03",
+        "cos_pred_shift": "2.655663350520e-03",
+        "f_eff_Q0": "0.133292672586",
+        "f_eff_minus_E0_0": "4.973293861156e-03",
+        "sin_Q0": "0.000e+00"
+      }
+    ],
+    "Z_Q0_shift_invariance_err_0.7": "1.610e-15",
+    "Z_Q0_shift_invariance_err_pi": "0.000e+00",
+    "c4_pendulum": "1.1102230246",
+    "chi_pendulum": "0.02138769716886",
+    "free_Q_theta_0": {
+      "E0": "0.12831937872501",
+      "E1": "0.64625583830542",
+      "E_field": "-9.714e-17",
+      "cos_q": "0.27895546090446",
+      "gap": "0.51793645958041",
+      "sin_q_PT_odd": "0.000e+00"
+    },
+    "free_Q_theta_0.7": {
+      "E0": "0.13351818698819",
+      "E1": "0.55396691107746",
+      "E_field": "-0.09256114331889",
+      "cos_q": "0.29045868738390",
+      "gap": "0.42044872408927",
+      "sin_q_PT_odd": "0.000e+00"
+    },
+    "free_Q_theta_pi": {
+      "E0": "0.19478388786353",
+      "E1": "0.34394597743164",
+      "E_field": "-4.961e-16",
+      "cos_q": "0.56692220759547",
+      "gap": "0.14916208956811",
+      "sin_q_PT_odd": "0.000e+00"
+    },
+    "parameters": {
+      "I": 1.0,
+      "M_phi": 512,
+      "Nmax": 20,
+      "V0": 0.15
+    }
+  },
+  "qcd_models_cumulants": [
+    {
+      "b2_eq_c4_over_12chi": "-0.0833333333333333333",
+      "b4_eq_c4_over_chi": "-1.00000000000000000",
+      "b6_eq_c6_over_chi": "1.00000000000000000",
+      "local_q2_coeff_invL": "-0.500000000000000000",
+      "local_q2_coeff_invL2": "-0.125000000000000000",
+      "model": "DIGA_pure_YM",
+      "note": "eps(phi) = chi_t (1 - cos phi), also z->0 limit"
+    },
+    {
+      "b2_eq_c4_over_12chi": "-0.0289578416400573835",
+      "b4_eq_c4_over_chi": "-0.347494099680688602",
+      "b6_eq_c6_over_chi": "-0.133709751838981278",
+      "local_q2_coeff_invL": "-0.173747049840344301",
+      "local_q2_coeff_invL2": "-0.0469017563080957464",
+      "model": "ChPT_Nf2_z_0.47",
+      "note": "illustrative m_u/m_d = 0.47"
+    },
+    {
+      "b2_eq_c4_over_12chi": "-0.0208333333333333333",
+      "b4_eq_c4_over_chi": "-0.250000000000000000",
+      "b6_eq_c6_over_chi": "0.0625000000000000000",
+      "local_q2_coeff_invL": "-0.125000000000000000",
+      "local_q2_coeff_invL2": "-0.00781250000000000000",
+      "model": "ChPT_Nf2_deg_z1",
+      "note": "degenerate m_u = m_d"
+    },
+    {
+      "b2_eq_c4_over_12chi": "0",
+      "b4_eq_c4_over_chi": "0",
+      "b6_eq_c6_over_chi": "0",
+      "local_q2_coeff_invL": "0",
+      "local_q2_coeff_invL2": "0",
+      "model": "Large_Nc_quadratic",
+      "note": "eps(phi) = (1/2) chi_t phi^2 (pure Gaussian)"
+    }
+  ],
+  "symbolic_checks": {
+    "G_q0_c1_invL": "G2/2",
+    "G_q0_c2_invL2": "-G2*b4/4 + G4/8",
+    "chi_1d_exact": "e**2/(4*pi**2)",
+    "chpt_Nf2_b4_exact": "(-z**2 + z - 1)/(z**2 + 2*z + 1)",
+    "chpt_Nf2_b6_exact": "(45*z**2 - 15*z*(z**2 + 2*z + 1) + (z**2 + 2*z + 1)**2)/(z**2 + 2*z + 1)**2",
+    "diga_c1_matches_I1_I0": true,
+    "diga_c2_matches_I1_I0": true,
+    "gaussian_q2_subvolume_exact": "chi*v*(V - v)/V",
+    "q2_local_c1_invL": "b4/2",
+    "q2_local_c2_invL2": "-b4**2/4 + b6/8",
+    "q2_ratio_c1_invL": "b4*(1 - f)/2",
+    "q2_ratio_c2_invL2": "b4**2*f/4 - b4**2/4 - b6*f/8 + b6/8"
+  },
+  "theorem": "T2_dirichlet_infinite_volume_limit"
+}

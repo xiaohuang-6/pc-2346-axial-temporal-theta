@@ -1,0 +1,28 @@
+{
+  "file_count": 21,
+  "files": {
+    ".gitignore": "dbf412593e24cf942a5c952c25708a7a8e5e07bc3f395d880c164cd8b976b7bd",
+    "README.md": "f9abd589756a2265ce370bb7ef027e312fbe2742bd3c4b498a775bd4cf87df42",
+    "cpp/verify_pc2346.cpp": "2f7d2f3b32779e54ee362381880eb433d14baa0b9f907be1444710c913fa3b6a",
+    "data/audit_report.json": "c8e7d98fd04ae673384c13dcf47b1b7c089b7eaa3f0e192f640021fc060bcbe7",
+    "data/results_t1.json": "c3e0585a724d7f13fff0c25d9935e46c36d962f28c50958b82fdee6adec435c2",
+    "data/results_t2.json": "448223422ceda157a133b2b32bb24244b24f906b8ba85aceb1215d8989306de4",
+    "data/results_t3.json": "f9675392b8ce968f56da930b4fa32341491e92b2d33e71bb14f66691905b472b",
+    "data/results_t4.json": "d929e3ae668fb3b73d1700d9ddb7f6b4a2445de15627944477482134bca0930e",
+    "log.md": "c2a00617595e56d7d4e4997dcd5e117b6f83314349de78eb7e0af4a817c1a124",
+    "proof.md": "69607b2f0dd8cf414191354a099fcd522e31e24d70975899838bc3eb025bb9af",
+    "scripts/audit_literature.py": "24d4514faffde01056588333a3745987ea97604b395e6bfef82a3426bc153962",
+    "scripts/make_manifest.py": "0513126413b9963a461f78e4f11ab133962dc390fe927bb3d0c33ca96d9f5b62",
+    "scripts/prove_theorem_1.py": "696cbb3ecd96b1c6414bf41294baf6132844c06f4880b891bc541d4503675596",
+    "scripts/prove_theorem_2.py": "3cc574410373f144434eb982fcd9313aa811e3e2124d39c4ce26123ac0747e3e",
+    "scripts/prove_theorem_3.py": "24082d70877a2840d9e46aad505f5b14f57eb2b9c6062d6dc9a006ac57c1da9c",
+    "scripts/prove_theorem_4.py": "21aefddf4017bcef77791fa03da75981165108de656f45cd18dcdd272bef941c",
+    "scripts/validate_markdown.py": "bb89e591b3769c1eee96d56bd32f8698997ab5a580d4fa8d82f011264b7d6470",
+    "scripts/verify_consistency.py": "ed55e7dc636f343cfee45e76e393da9d78d6e6e5e16f7f37516bdd80bfc075ea",
+    "tests/test_tamper.py": "999ff6d84e401b703dba7c52cad7d3226feeef581308da5afc995b1d5552cc57",
+    "trace/events.jsonl": "3da4b3abad810f2f5bccd1fd95ba62b07da257cf1b2d72916f03595e00a5e7b5",
+    "verify.sh": "ea8d5c02df330f76b2ee3fe048e6ceb22db9c190cb20b3f90411b380fe6e106b"
+  },
+  "problem": "PC-2346",
+  "schema": "pc-manifest/1"
+}
