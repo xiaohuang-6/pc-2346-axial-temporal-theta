@@ -47,6 +47,9 @@ def main() -> None:
     assert float(t1["numerical_checks"]["S_E_over_S_BPST_lam1"]) > 1.0
     assert float(t1["numerical_checks"]["S_E_over_S_BPST_lam_inf"]) > 1.0
     assert t1["symbolic_checks"]["K3_nonabelian_cubic_terms_with_all_indices_in_12"] == 0
+    assert t1["symbolic_checks"]["reviewer_temporal_counterexample_bulk_eq_K4_eq_ibp"] is True
+    assert float(t1["numerical_checks"]["reviewer_Q_over_g2_arb"]) < 0.0
+    assert float(t1["numerical_checks"]["reviewer_Q_arb_err"]) < 1e-60
 
     assert t2["symbolic_checks"]["diga_c1_matches_I1_I0"] is True
     assert t2["symbolic_checks"]["diga_c2_matches_I1_I0"] is True
@@ -74,12 +77,18 @@ def main() -> None:
     ratio_b = float(t4["su2_lattice_bianchi_oa2"]["scaling_ratio_last_halving"])
     assert 3.5 < ratio_b < 4.5
 
+    assert "theta = 0" in t4["scope_note"]
+    assert "discretization error" in t4["scope_note"]
+
     # Dynamic audit schema checks (no hardcoded fake summaries!)
     assert aud["n_checked_by_calculation"] == len(aud["checked_by_calculation"])
     assert aud["n_flagged"] == sum(1 for x in aud["checked_by_calculation"] if x["flagged"])
     assert aud["n_manual_reading_only"] == len(aud["manual_reading_only"])
-    assert aud["n_checked_by_calculation"] >= 10
+    assert aud["n_checked_by_calculation"] >= 12
     assert aud["n_flagged"] >= 3
+    aud_by_id = {x["id"]: x for x in aud["checked_by_calculation"]}
+    assert "AUD-11" in aud_by_id and aud_by_id["AUD-11"]["flagged"] is False
+    assert "AUD-12" in aud_by_id and aud_by_id["AUD-12"]["flagged"] is False
 
     # Independent ISO C++17 cross-check
     cpp_bin = os.environ.get("PC2346_CPP_BIN", "./cpp/verify_pc2346")
@@ -89,7 +98,8 @@ def main() -> None:
     t1_d_lam1 = abs(cv["T1_rho_lam1"] - float(t1["numerical_checks"]["S_E_over_S_BPST_lam1"]))
     t1_d_inf = abs(cv["T1_rho_inf"] - float(t1["numerical_checks"]["S_E_over_S_BPST_lam_inf"]))
     t1_d_slope = abs(cv["T1_slope_R_over_L"] - float(t1["numerical_checks"]["slope_R_over_L_asymptotic"]))
-    t1_max = max(t1_d_lam1, t1_d_inf, t1_d_slope, cv["T1_Is_ibp_err"])
+    t1_d_rev = abs(cv["T1_rev_Q_over_g2"] - float(t1["numerical_checks"]["reviewer_Q_over_g2_arb"]))
+    t1_max = max(t1_d_lam1, t1_d_inf, t1_d_slope, t1_d_rev, cv["T1_Is_ibp_err"])
 
     # Parse both T2_L10 and T2_L40 lines cleanly
     t2_lines = [ln for ln in proc.stdout.splitlines() if ln.startswith("T2_")]

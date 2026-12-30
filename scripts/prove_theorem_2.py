@@ -1,26 +1,31 @@
 #!/usr/bin/env python3
-"""Theorem 2: Infinite-volume limit of the Dirichlet (Q_tot = 0) sector and
-exact subvolume cluster decomposition.
+"""Theorem 2 (largely known; narrow new extensions stated explicitly):
+Infinite-volume limit of the fixed Q_tot = 0 sector and subvolume charge
+distribution.
 
-Covers:
-  (A) Exact 1+1D U(1) / quantum-rotor theorem: free-Q (theta != 0) vs strict
-      Dirichlet (Q_tot = 0) subvolume variance, exact correlator
-      <E(x) E(y)>_{Q=0} = e^2 [delta^(2)(x-y) - 1/V_2], and bulk free-energy
-      excess Delta f(theta) = (e^2 / (8 pi^2)) theta_mod^2.
-  (B) Exact 4D QCD subvolume theta-invariance under Q_tot = 0 (including
-      theta_bar = pi), exact DIGA Bessel-product subvolume distribution
+Prior results explicitly credited:
+  - Approach to theta_eff = 0 at large volume: Brower, Chandrasekharan,
+    Negele, Wiese (BCNW), arXiv:hep-lat/0302005v1.
+  - The -chi_t/V - c_4/(2 chi_t V^2) correlator tail and O(V^{-2}) fixed-Q
+    expansion: Aoki, Fukaya, Hashimoto, Onogi, arXiv:0707.0396v2, Eqs. (27)-(28)
+    and Eq. (39).
+  - Gaussian charge distribution between two subvolumes at fixed Q
+    (q' = q - x Q, <q'^2> = chi_t V x (1 - x)): Bietenholz, de Forcrand,
+    Gerber, arXiv:1509.06433v1, Eqs. (2.1)-(2.3).
+
+Narrow new contributions in this script:
+  (1) Application of bare-theta elimination on S^1 (including theta_bar = pi)
+      to the PC-2346 Dirichlet axial-gauge Q_tot = 0 branch.
+  (2) Exact discrete non-Gaussian DIGA Bessel-product subvolume law
       P(Q_Omega = k | Q_tot = 0) = I_k(f Lambda) I_k((1-f) Lambda) / I_0(Lambda),
-      exact variance chi_t v (1 - v/V_4) I_1(Lambda)/I_0(Lambda), and
+      exact variance chi_t v (1 - f) I_1(Lambda)/I_0(Lambda), and 80-dps
       total-variation distance to the theta_eff = 0 Skellam limit.
-  (C) SymPy + 80-dps Arb saddle-point expansion to O(1/V_4^2) for general QCD
-      vacuum energy eps(phi) = (1/2) chi_t phi^2 + (c_4/24) phi^4 + (c_6/720) phi^6
-      across DIGA, 2-flavor ChPT (m_u/m_d = 0.47 and degenerate m_u = m_d),
-      and large-N_c quadratic pure YM, including exact Q_tot = 0 pion-mass shift
-      and subvolume topological-charge cumulants.
-  (D) Exact quantum-pendulum (massive cosine potential, analog of massive
-      schwinger/QCD including theta = pi!) ED comparing free-Q (theta != 0,
-      including spontaneous CP-breaking double degeneracy at theta = pi) vs
-      Q_tot = 0 projection on finite Euclidean time T -> infinity.
+  (3) Explicit O(1/(chi_t V_4)^2) subvolume variance cumulants evaluated for
+      4 benchmark models (DIGA, N_f=2 ChPT m_u/m_d=0.47, degenerate N_f=2 ChPT,
+      and large-N_c quadratic pure YM).
+  (4) Exact quantum-pendulum ED comparing free-Q (theta != 0, incl. theta = pi)
+      vs Q_tot = 0 using the PT-even order parameter <E> = <n - theta/(2 pi)>
+      and PT-odd zero control <sin q>.
 """
 from __future__ import annotations
 
@@ -74,7 +79,9 @@ def main() -> None:
     out: dict = {"theorem": "T2_dirichlet_infinite_volume_limit"}
 
     # --- (A) Exact 1+1D U(1) / quantum rotor theorem ---
-    # L_2D = -1/4 F^2 + (e theta / (2 pi)) E, chi_t = e^2 / (4 pi^2)
+    # Rescaled convention: L_E = E^2 / (2 e^2) - i (theta / (2 pi)) E, q = E / (2 pi),
+    # chi_t = e^2 / (4 pi^2), <q(x) q(y)>_{Q=0} = chi_t [delta^(2)(x-y) - 1/V_2],
+    # <E(x) E(y)>_{Q=0} = e^2 [delta^(2)(x-y) - 1/V_2].
     e_sym, L_sym, T_sym, V2_sym, th_sym, v_sym = sp.symbols("e L T V2 theta v", real=True, positive=True)
     # Exact free-energy density for theta in (-pi, pi): eps(theta) = e^2 theta^2 / (8 pi^2)
     chi_1d = sp.simplify(sp.diff(e_sym**2 * th_sym**2 / (8 * sp.pi**2), th_sym, 2))

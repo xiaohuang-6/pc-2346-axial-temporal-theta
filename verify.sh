@@ -2,7 +2,7 @@
 set -euo pipefail
 
 export PYTHONDONTWRITEBYTECODE=1
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 FLINT_NUM_THREADS=1
 
 if [ "${PYTHONOPTIMIZE:-0}" != "0" ] && [ -n "${PYTHONOPTIMIZE:-}" ]; then
   echo "Refusing to run with PYTHONOPTIMIZE=${PYTHONOPTIMIZE}" >&2
@@ -56,7 +56,7 @@ for rel, exp in sorted(files.items()):
 print(f"MANIFEST PASS: {len(files)} files verified.")
 EOF
 
-echo "=== 5. Running 32-test adversarial tamper suite ==="
+echo "=== 5. Running 35-test adversarial tamper suite ==="
 python3 tests/test_tamper.py
 
 echo "=== 6. Bytecode & leak hygiene check ==="

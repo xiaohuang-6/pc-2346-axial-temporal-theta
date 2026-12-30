@@ -572,6 +572,13 @@ def main() -> None:
     r_last = float(bianchi_scan[-2]["cent_div_B_norm"]) / float(bianchi_scan[-1]["cent_div_B_norm"])
     assert 3.5 < r_last < 4.5, f"Expected ~4x O(a^2) scaling, got {r_last}"
 
+    out["scope_note"] = (
+        "Narrowed per review (#14719): the open-lattice Haar isomorphism (J = 1) and SU(2) 1- and "
+        "2-plaquette Kogut-Susskind ED checks are strictly at theta = 0 (no theta term or wave-functional "
+        "phase is included, so they do not compare theta sectors between gauges). The O(a^2) centered "
+        "4-plaquette clover Bianchi residual on a smooth BPST slice is standard lattice discretization "
+        "error (vanishing as a -> 0), not a proof of a UV obstruction to exp(-i theta_wf N_CS[A])."
+    )
     out["open_lattice_link_counts"] = link_counts
     out["weyl_haar_checks"] = {
         "SU2_symbolic_norm": str(I_su2_sym),

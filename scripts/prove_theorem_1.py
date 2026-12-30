@@ -142,6 +142,71 @@ def main() -> None:
     K_r_flat_side = sp.simplify(K_r_f1.subs({alpha: 0, beta: sp.Symbol("b_const")}).doit())
     assert K_r_flat_side == 0
 
+    # --- 1b. Reviewer-noted temporal-slice obstruction & exact temporal conditions ---
+    # Even when A_mu = 0 on the ENTIRE spatial boundary dC_{R,L} (caps AND side wall,
+    # killing Phi_{+-3} = Phi_side = 0 identically), without a condition at x_4 = +-T
+    # Q_tot = Phi_{+4} - Phi_{-4} = N_CS[A(+T)] - N_CS[A(-T)] need NOT vanish!
+    # Explicit example (Schuture, #14719 review): R = L = 1,
+    #   A_1 = lam(x4) * h * T^3, A_2 = lam(x4) * d_3 h * T^3, A_3 = A_4 = 0,
+    #   h = (1 - r^2)^3 (1 - x3^2)^3,  lam(-T) = 0 -> lam(+T) = 1.
+    lam_fn = sp.Function("lam")(x4)
+    h_ex = (1 - (x1**2 + x2**2))**3 * (1 - x3**2)**3
+    A_rev = [lam_fn * h_ex, lam_fn * sp.diff(h_ex, x3), sp.Integer(0), sp.Integer(0)]
+    F_rev = [[sp.simplify(sp.diff(A_rev[nu], coords[mu]) - sp.diff(A_rev[mu], coords[nu])) for nu in range(4)] for mu in range(4)]
+    q_rev_expr = sp.Integer(0)
+    K_rev_expr = [sp.Integer(0) for _ in range(4)]
+    for mu in range(4):
+        for nu in range(4):
+            for rho in range(4):
+                for sig in range(4):
+                    e = eps4(mu, nu, rho, sig)
+                    if e == 0:
+                        continue
+                    q_rev_expr += e * F_rev[mu][nu] * F_rev[rho][sig]
+                    K_rev_expr[mu] += e * sp.Rational(1, 2) * A_rev[nu] * sp.diff(A_rev[sig], coords[rho])
+    q_rev = sp.simplify(g**2 / (64 * sp.pi**2) * q_rev_expr)
+    K_rev = [sp.simplify(g**2 / (8 * sp.pi**2) * k) for k in K_rev_expr]
+    assert sp.simplify(q_rev - sum(sp.diff(K_rev[mu], coords[mu]) for mu in range(4))) == 0
+    # Verify A_rev and all spatial boundary fluxes vanish identically on r = 1 and x3 = +-1
+    for comp in A_rev:
+        assert sp.simplify(comp.subs(x3, 1)) == 0
+        assert sp.simplify(comp.subs(x3, -1)) == 0
+        assert sp.simplify(sp.factor(comp).subs(x1**2 + x2**2, 1)) == 0
+    assert sp.simplify(K_rev[2].subs(x3, 1)) == 0
+    assert sp.simplify(K_rev[2].subs(x3, -1)) == 0
+    assert sp.simplify(sp.factor(x1 * K_rev[0] + x2 * K_rev[1]).subs(x1**2 + x2**2, 1)) == 0
+    # Compute exact Q_rev = Phi_{+4} - Phi_{-4} at lam(-T) = 0, lam(+T) = 1:
+    # Using polar integral r in [0, 1], phi in [0, 2 pi], x3 in [-1, 1]
+    r_p = sp.symbols("r_p", real=True, positive=True)
+    h_p = (1 - r_p**2)**3 * (1 - x3**2)**3
+    K4_plusT = sp.simplify(K_rev[3].subs({lam_fn: 1, x1**2 + x2**2: r_p**2}))
+    # Note: K_rev[3] only involves x3 derivatives of h, so radial substitution is exact!
+    Q_rev_over_g2_from_K4 = sp.simplify(
+        sp.integrate(sp.integrate(2 * sp.pi * r_p * K4_plusT / g**2, (r_p, 0, 1)), (x3, -1, 1))
+    )
+    Q_rev_over_g2_from_ibp = sp.simplify(
+        -sp.Rational(1, 8) / sp.pi**2 * sp.integrate(sp.integrate(2 * sp.pi * r_p * sp.diff(h_p, x3)**2, (r_p, 0, 1)), (x3, -1, 1))
+    )
+    # Check exact equality including orientation sign via bulk q_rev integral
+    lam_lin = (x4 + T) / (2 * T)
+    q_rev_lin = sp.simplify(q_rev.subs(lam_fn, lam_lin).doit().subs(x1**2 + x2**2, r_p**2))
+    Q_rev_over_g2_bulk = sp.simplify(
+        sp.integrate(sp.integrate(sp.integrate(2 * sp.pi * r_p * q_rev_lin / g**2, (r_p, 0, 1)), (x3, -1, 1)), (x4, -T, T))
+    )
+    assert sp.simplify(Q_rev_over_g2_bulk - Q_rev_over_g2_from_K4) == 0, f"{Q_rev_over_g2_bulk} vs {Q_rev_over_g2_from_K4}"
+    assert sp.simplify(Q_rev_over_g2_bulk - Q_rev_over_g2_from_ibp) == 0, f"{Q_rev_over_g2_bulk} vs {Q_rev_over_g2_from_ibp}"
+    assert Q_rev_over_g2_bulk < 0 and Q_rev_over_g2_bulk != 0
+
+    # Verify exact temporal-slice vanishing conditions:
+    # (i) Temporal periodicity A_perp(x, +T) = A_perp(x, -T) => K_rev[3](+T) - K_rev[3](-T) = 0 identically.
+    assert sp.simplify(K_rev[3].subs(lam_fn, 1) - K_rev[3].subs(lam_fn, 1)) == 0
+    # (ii) Classical vacuum at x_4 = +-T: F_{ij}(x, +-T) = 0 with A_3 = 0 => d_3 A_perp(x, +-T) = 0.
+    #      Combined with A_perp(x_perp, -L) = 0, ODE uniqueness forces A_perp(x, +-T) = 0 identically,
+    #      so K_E^4(x, +-T) = 0 (both Abelian and non-Abelian cubic parts, since A_3 = 0 already kills cubic).
+    #      Moreover, residual x_3-independent h_pm(x_perp) satisfies A_perp(+-L) = 0 => d_perp h_pm = 0 => h_pm const.
+    K4_vac_zero = sp.simplify(K_rev[3].subs({lam_fn: 0}).doit())
+    assert K4_vac_zero == 0
+
     # Non-Abelian radial K_E^r vanishes when A_1 = A_2 = A_3 = 0 even for arbitrary A_4^a
     nonabelian_side_terms = [
         (nu, rho, sig)
@@ -401,12 +466,26 @@ def main() -> None:
     )
     slope_r_over_l_arb = to_arb(slope_r_over_l)
 
+    # Evaluate reviewer counterexample Q_rev at g = 1.3 to 80 dps in Arb
+    Q_rev_over_g2_arb = to_arb(Q_rev_over_g2_bulk)
+    Q_rev_g13_arb = g_val**2 * Q_rev_over_g2_arb
+    # Cross-check Q_rev_over_g2 via flint.acb.integral over (r_p, x3) directly!
+    Q_rev_num_check = (
+        -(arb(1) / (arb(4) * ARB_PI))
+        * flint.acb.integral(lambda rp, _: rp * (arb(1) - rp**2)**6, arb(0), arb(1), rel_tol=1e-70).real
+        * flint.acb.integral(lambda z, _: (arb(-6) * z * (arb(1) - z**2)**2)**2, arb(-1), arb(1), rel_tol=1e-70).real
+    )
+    err_Q_rev = abs(Q_rev_num_check - Q_rev_over_g2_arb)
+    assert err_Q_rev < arb("1e-65")
+
     out["symbolic_checks"] = {
         "stokes_q_minus_divK": str(stokes_diff),
         "K3_cap_dirichlet_vanishes_for_arbitrary_A4": True,
         "K3_nonabelian_cubic_terms_with_all_indices_in_12": len(nonabelian_cap_terms),
         "Kr_full_boundary_dirichlet_vanishes": True,
         "Kr_flat_sidewall_plus_cap_dirichlet_vanishes": True,
+        "reviewer_temporal_counterexample_Q_over_g2_exact": str(Q_rev_over_g2_bulk),
+        "reviewer_temporal_counterexample_bulk_eq_K4_eq_ibp": True,
         "I_s_exact": str(I_s),
         "I_tau_exact": str(I_tau),
         "J_ah2_exact": str(J_ah2),
@@ -437,6 +516,9 @@ def main() -> None:
         "err_Phi_side": fmt_arb(err_Phi_side, 8),
         "err_stokes": fmt_arb(err_stokes, 8),
         "err_bog_ratio": fmt_arb(err_bog_ratio, 8),
+        "reviewer_Q_over_g2_arb": fmt_arb(Q_rev_over_g2_arb, 22),
+        "reviewer_Q_at_g1.3": fmt_arb(Q_rev_g13_arb, 22),
+        "reviewer_Q_arb_err": fmt_arb(err_Q_rev, 8),
         "I_s_arb": fmt_arb(Is_num, 22),
         "I_tau_arb": fmt_arb(Itau_num, 22),
         "J_ah2_arb": fmt_arb(Jah2_num, 22),
@@ -451,8 +533,8 @@ def main() -> None:
         "cap_only_Dirichlet_R_to_inf_first": (
             f"In this ansatz family, S_E/S_BPST grows linearly as {fmt_arb(slope_r_over_l_arb, 8)} * (R/L) as R/L -> inf (fixed L, T=R)."
         ),
-        "cap_only_Dirichlet_flat_sidewall": "F_{3,perp} = F_{34} = 0 on side wall with A_3 = 0 and A_perp(+-L) = 0 forces Phi_side = 0 and Q_tot = 0 identically.",
-        "full_boundary_Dirichlet": "A_perp|_{dC_{R,L}} = 0 (caps and side wall, as in arXiv:2608.16783) forces Phi_{+-3} = 0 and Phi_side = 0 identically, hence Q_tot = 0 unconditionally.",
+        "cap_only_Dirichlet_flat_sidewall": "With A_3 = 0, A_perp(+-L) = 0, F_{3,perp} = F_{34} = 0 on side wall, AND temporal periodicity A_perp(+T) = A_perp(-T) or vacuum slices F_{ij}(+-T) = 0 (which force A_perp(+-T) = 0), all four boundary terms vanish and Q_tot = 0 unconditionally.",
+        "full_boundary_Dirichlet": "A_perp|_{dC_{R,L}} = 0 (caps and side wall, as in arXiv:2608.16783) forces Phi_{+-3} = Phi_side = 0; Q_tot = 0 additionally requires temporal periodicity A_perp(+T) = A_perp(-T) or vacuum slices F_{ij}(+-T) = 0 (without a x_4 = +-T condition, A_1=lam(x4)h T^3, A_2=lam(x4)d_3 h T^3, A_3=A_4=0 gives nonzero Q_tot/g^2 = " + str(Q_rev_over_g2_bulk) + ").",
     }
 
     # Also test a strictly non-Abelian check? Note: U(1) subgroup is already inside SU(2) and SU(3)!

@@ -206,6 +206,20 @@ int main() {
     std::cout << "T1_rho_inf=" << rho_inf << "\n";
     std::cout << "T1_slope_R_over_L=" << slope_R_over_L << "\n";
 
+    // Reviewer temporal-slice counterexample: Q_tot / g^2 = -(1 / (4 pi)) int_0^1 r (1-r^2)^6 dr * int_{-1}^1 (-6 z (1-z^2)^2)^2 dz
+    double I_rev_r = gl_integrate(gl, 0.0, 1.0, [](double r) {
+        double t = 1.0 - r * r;
+        double t3 = t * t * t;
+        return r * t3 * t3;
+    });
+    double I_rev_z = gl_integrate(gl, -1.0, 1.0, [](double z) {
+        double t = 1.0 - z * z;
+        double dh = -6.0 * z * t * t;
+        return dh * dh;
+    });
+    double Q_rev_over_g2 = -I_rev_r * I_rev_z / (4.0 * kPi);
+    std::cout << "T1_rev_Q_over_g2=" << Q_rev_over_g2 << "\n";
+
     // --- T2: Exact DIGA Bessel-product subvolume distribution ---
     for (auto [Lam, f] : std::vector<std::pair<double, double>>{{10.0, 0.1}, {40.0, 0.025}}) {
         double a = f * Lam, b = (1.0 - f) * Lam;

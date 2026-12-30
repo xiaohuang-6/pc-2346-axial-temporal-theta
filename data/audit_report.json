@@ -90,6 +90,24 @@
       "note": "Confirms that as of Sep 2026, the review cites arXiv:2510.18951 yet does not address the axial-gauge vs temporal-gauge fn. 16 puzzle.",
       "relative_discrepancy": "1",
       "source": "arXiv:2609.00620v1 (1 Sep 2026), 'Status of the strong CP problem'"
+    },
+    {
+      "claim_in_source": "lim_{|x|->large} <omega(x)omega(0)>_Q = (1/V)(Q^2/V - chi_t - c_4/(2 chi_t V)) + O(V^{-3}) + O(e^{-m_{eta'}|x|})",
+      "computed_value": "-chi/V",
+      "flagged": false,
+      "id": "AUD-11",
+      "note": "At Q=0 and Gaussian c_4=0, Eq. (39) yields -chi_t/V directly, matching the -1/V_2 tail of <q(x)q(y)>_{Q=0} = chi_t[delta^(2)(x-y) - 1/V_2] (and, in rescaled convention L_E = E^2/(2 e^2) - i theta E/(2 pi) with q = E/(2 pi), <E(x)E(y)>_{Q=0} = e^2[delta^(2)(x-y) - 1/V_2]).",
+      "relative_discrepancy": "0",
+      "source": "arXiv:0707.0396v2, Eq. (39), p. 10 (PNG visually inspected)"
+    },
+    {
+      "claim_in_source": "Gaussian two-slab factorization yields q' = q - x Q with <q'^2> = chi_t V x (1 - x) at fixed Q",
+      "computed_value": "0",
+      "flagged": false,
+      "id": "AUD-12",
+      "note": "Identical algebraic completion of the square (diff=0); at Q=0 reduces to <q^2> = chi_t V x (1-x). Our Theorem 2 extends this Gaussian slab law to the exact discrete DIGA Bessel product and O((chi_t V)^{-2}) cumulants.",
+      "relative_discrepancy": "0",
+      "source": "arXiv:1509.06433v1 (Bietenholz, de Forcrand, Gerber 2015), Eqs. (2.2)-(2.3), p. 3 (PNG visually inspected)"
     }
   ],
   "manual_reading_only": [
@@ -154,7 +172,7 @@
       "status": "manual_reading_only"
     }
   ],
-  "n_checked_by_calculation": 10,
+  "n_checked_by_calculation": 12,
   "n_flagged": 5,
   "n_manual_reading_only": 10,
   "theorem": "T5_dynamic_primary_source_audit"

@@ -222,6 +222,37 @@ def main() -> None:
         "note": "Confirms that as of Sep 2026, the review cites arXiv:2510.18951 yet does not address the axial-gauge vs temporal-gauge fn. 16 puzzle.",
     })
 
+    # AUD-11: arXiv:0707.0396v2 Eq. (39) (p. 10 PNG visually inspected) — -chi_t/V correlator tail at Q=0
+    chi_s, V_s, c4_s, Q_s = sp.symbols("chi V c4 Q", real=True)
+    eq39 = (Q_s**2 / V_s - chi_s - c4_s / (2 * chi_s * V_s)) / V_s
+    eq39_q0_gauss = sp.simplify(eq39.subs({Q_s: 0, c4_s: 0}))
+    expected_tail = -chi_s / V_s
+    diff_11 = sp.simplify(eq39_q0_gauss - expected_tail)
+    checked.append({
+        "id": "AUD-11",
+        "source": "arXiv:0707.0396v2, Eq. (39), p. 10 (PNG visually inspected)",
+        "claim_in_source": "lim_{|x|->large} <omega(x)omega(0)>_Q = (1/V)(Q^2/V - chi_t - c_4/(2 chi_t V)) + O(V^{-3}) + O(e^{-m_{eta'}|x|})",
+        "computed_value": str(eq39_q0_gauss),
+        "relative_discrepancy": str(abs(diff_11)),
+        "flagged": bool(diff_11 != 0),
+        "note": "At Q=0 and Gaussian c_4=0, Eq. (39) yields -chi_t/V directly, matching the -1/V_2 tail of <q(x)q(y)>_{Q=0} = chi_t[delta^(2)(x-y) - 1/V_2] (and, in rescaled convention L_E = E^2/(2 e^2) - i theta E/(2 pi) with q = E/(2 pi), <E(x)E(y)>_{Q=0} = e^2[delta^(2)(x-y) - 1/V_2]).",
+    })
+
+    # AUD-12: arXiv:1509.06433v1 Eqs. (2.2)-(2.3) (p. 3 PNG visually inspected) — Gaussian slab identity
+    q_s, x_s = sp.symbols("q x", real=True)
+    lhs_slab = q_s**2 / (2 * chi_s * V_s * x_s) + (Q_s - q_s)**2 / (2 * chi_s * V_s * (1 - x_s))
+    rhs_slab = ((q_s - x_s * Q_s)**2 / (x_s * (1 - x_s)) + Q_s**2) / (2 * chi_s * V_s)
+    diff_12 = sp.simplify(sp.together(lhs_slab - rhs_slab))
+    checked.append({
+        "id": "AUD-12",
+        "source": "arXiv:1509.06433v1 (Bietenholz, de Forcrand, Gerber 2015), Eqs. (2.2)-(2.3), p. 3 (PNG visually inspected)",
+        "claim_in_source": "Gaussian two-slab factorization yields q' = q - x Q with <q'^2> = chi_t V x (1 - x) at fixed Q",
+        "computed_value": str(diff_12),
+        "relative_discrepancy": str(abs(diff_12)),
+        "flagged": bool(diff_12 != 0),
+        "note": "Identical algebraic completion of the square (diff=0); at Q=0 reduces to <q^2> = chi_t V x (1-x). Our Theorem 2 extends this Gaussian slab law to the exact discrete DIGA Bessel product and O((chi_t V)^{-2}) cumulants.",
+    })
+
     manual = [
         {"id": "MAN-01", "source": "Bernard & Weinberg, Phys. Rev. D 15, 3656 (1977), DOI:10.1103/PhysRevD.15.3656",
          "status": "manual_reading_only", "access": "Crossref metadata verified (abstract/summary only; paywalled article not bypassed)"},

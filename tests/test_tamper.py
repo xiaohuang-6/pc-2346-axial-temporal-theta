@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adversarial tamper test suite (32 tests) for PC-2346.
+"""Adversarial tamper test suite (35 tests) for PC-2346.
 
 Every single test copies the required files into an isolated temporary directory,
 injects a specific mathematical/data/manifest/optimization corruption, and asserts
@@ -186,6 +186,14 @@ def main() -> None:
     cases.append(("T30_manifest_bitflip_rejected", manifest_tamper_bitflip))
     cases.append(("T31_manifest_missing_file_rejected", manifest_tamper_missing))
     cases.append(("T32_manifest_bad_hash_rejected", manifest_tamper_bad_hash))
+
+    # iter102 repair regression tampers (3)
+    add_data_tamper("T33_t1_rev_counterexample_false", "data/results_t1.json",
+                    lambda d: d["symbolic_checks"].__setitem__("reviewer_temporal_counterexample_bulk_eq_K4_eq_ibp", False))
+    add_data_tamper("T34_t4_scope_note_removed", "data/results_t4.json",
+                    lambda d: d.__setitem__("scope_note", "unscoped claim"))
+    add_data_tamper("T35_aud11_tail_flagged", "data/audit_report.json",
+                    lambda d: next(x for x in d["checked_by_calculation"] if x["id"] == "AUD-11").__setitem__("flagged", True))
 
     passed = 0
     failed = []

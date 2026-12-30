@@ -79,6 +79,7 @@
       "diff_yao_minus_exact_tree": 6136
     }
   ],
+  "scope_note": "Narrowed per review (#14719): the open-lattice Haar isomorphism (J = 1) and SU(2) 1- and 2-plaquette Kogut-Susskind ED checks are strictly at theta = 0 (no theta term or wave-functional phase is included, so they do not compare theta sectors between gauges). The O(a^2) centered 4-plaquette clover Bianchi residual on a smooth BPST slice is standard lattice discretization error (vanishing as a -> 0), not a proof of a UV obstruction to exp(-i theta_wf N_CS[A]).",
   "su2_lattice_bianchi_oa2": {
     "g": 1.3,
     "rho": 1.0,

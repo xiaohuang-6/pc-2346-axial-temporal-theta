@@ -59,9 +59,9 @@
   ],
   "classification": {
     "cap_only_Dirichlet_R_to_inf_first": "In this ansatz family, S_E/S_BPST grows linearly as 1.6474651 * (R/L) as R/L -> inf (fixed L, T=R).",
-    "cap_only_Dirichlet_flat_sidewall": "F_{3,perp} = F_{34} = 0 on side wall with A_3 = 0 and A_perp(+-L) = 0 forces Phi_side = 0 and Q_tot = 0 identically.",
+    "cap_only_Dirichlet_flat_sidewall": "With A_3 = 0, A_perp(+-L) = 0, F_{3,perp} = F_{34} = 0 on side wall, AND temporal periodicity A_perp(+T) = A_perp(-T) or vacuum slices F_{ij}(+-T) = 0 (which force A_perp(+-T) = 0), all four boundary terms vanish and Q_tot = 0 unconditionally.",
     "cap_only_Dirichlet_free_sidewall": "Does NOT force Q_tot = 0; explicit C^2 finite-action Q_tot = Phi_side = +1 counterexample exists with S_E/S_BPST = 3.21204 (L >= L_0 = R) and infimum 2.21108 as L_0, T_0 -> inf.",
-    "full_boundary_Dirichlet": "A_perp|_{dC_{R,L}} = 0 (caps and side wall, as in arXiv:2608.16783) forces Phi_{+-3} = 0 and Phi_side = 0 identically, hence Q_tot = 0 unconditionally."
+    "full_boundary_Dirichlet": "A_perp|_{dC_{R,L}} = 0 (caps and side wall, as in arXiv:2608.16783) forces Phi_{+-3} = Phi_side = 0; Q_tot = 0 additionally requires temporal periodicity A_perp(+T) = A_perp(-T) or vacuum slices F_{ij}(+-T) = 0 (without a x_4 = +-T condition, A_1=lam(x4)h T^3, A_2=lam(x4)d_3 h T^3, A_3=A_4=0 gives nonzero Q_tot/g^2 = -128/(2695*pi))."
   },
   "numerical_checks": {
     "I_s_arb": "0.7363107781851077902647",
@@ -87,6 +87,9 @@
     "err_bog_ratio": "0e-78",
     "err_stokes": "0e-78",
     "g": "1.300000000",
+    "reviewer_Q_arb_err": "0e-80",
+    "reviewer_Q_at_g1.3": "-0.02554983101271896032173",
+    "reviewer_Q_over_g2_arb": "-0.01511824320279228421404",
     "slope_R_over_L_asymptotic": "1.6474650862156604805"
   },
   "su3_embedding_note": "Since T^3 = (1/2) diag(1, -1, 0) in SU(3) satisfies tr(T^3 T^3) = 1/2, the exact same C^2 configuration embeds into SU(3) with identical Q_bulk = Phi_side = +1 and identical S_E/S_BPST.",
@@ -104,6 +107,8 @@
     "Kr_full_boundary_dirichlet_vanishes": true,
     "Q_coeff_exact": "75/2048",
     "cs_ratio_exact_inf_limit": "2*sqrt(11)/3",
+    "reviewer_temporal_counterexample_Q_over_g2_exact": "-128/(2695*pi)",
+    "reviewer_temporal_counterexample_bulk_eq_K4_eq_ibp": true,
     "slope_R_over_L_exact": "sqrt(110)*pi/20",
     "stokes_q_minus_divK": "0"
   },
